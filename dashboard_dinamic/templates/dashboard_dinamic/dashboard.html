@@ -1,0 +1,36 @@
+{% extends "dashboard_dinamic/base.html" %}
+{% load static %}
+
+{% block content %}
+<link href="{% static 'css/charjs.css' %}" rel="stylesheet">
+<link href="{% static 'css/dashboard.css' %}" rel="stylesheet">
+
+<div class="dashboard-container">
+    <h3 class="dashboard-title">CONSUMEC - Monitoreo Energético en Tiempo </h3>
+    
+    <div class="selector-fecha">
+        <label for="fecha" class="fecha-label">Seleccione el día:</label>
+        <input type="date" id="fecha" class="fecha-input" value="{{ fecha_actual|date:'Y-m-d' }}">
+        <button id="btn-actualizar" class="btn-actualizar">
+            <i class="fas fa-sync-alt"></i> Actualizar
+        </button>
+        
+        <span class="last-update">Última actualización: <span id="last-update-time">--:--:--</span></span>
+    </div>
+
+    <div class="grafica-container">
+        <canvas id="combinedChart"></canvas>
+    </div>
+</div>
+
+<!-- <script src="{% static 'js/chart.min.js' %}"></script>
+<script src="{% static 'js/chartjs-adapter-date-fns.min.js' %}"></script>
+ -->
+<!-- Librerías para gráficos (local) -->
+<script src="{% static 'libs/date-fns.min.js' %}"></script>
+<script src="{% static 'libs/chart.umd.js' %}"></script>
+<script src="{% static 'libs/chartjs-adapter-date-fns.bundle.js' %}"></script>
+<script src="{% static 'js/dashboard_dinamico..js' %}"></script>
+
+
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "dashboard_dinamic/base.html" %}
+{% load static %}
+
+{% block content %}
+<link href="{% static 'css/charjs.css' %}" rel="stylesheet">
+
+<!-- <script src="{% static 'js/chart.min.js' %}"></script> -->
+ <script src="{% static 'libs/chart.umd.js' %}"></script>
+
+<div class="dashboard-container">
+    <div class="datos_estadisticos">
+        <div class="superior_selecciones">
+            <h3 class="dashboard-title">Panel de Control - CONSUMEC</h3>
+        </div>
+        
+        <!-- Selector de fecha para la gráfica de línea -->
+        <div class="selectores">
+            <div class="selector-fecha">
+                <label for="fecha-linea">Seleccione el día:</label>
+                <input type="date" id="fecha-linea">
+            </div>
+            
+            <div class="selection_tools">
+              
+
+                <select id="seleccion_dispositivo">
+                    {% for dispositivo in dispositivos %}
+                    <option value="{{ dispositivo.id }}">{{ dispositivo.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Contenedor para leyenda -->
+    
+    
+    <!-- Contenedores para gráficas -->
+    <div id="barra-graficas">
+        <div class="grafica-container">
+            <canvas id="chart_equipo_linear"></canvas>
+        </div>
+
+        <div class="selector-ano-mes">
+            <label for="ano-barra">Seleccione el año:</label>
+            <select id="ano-barra">
+                <option value="2023">2023</option>
+                <option value="2024">2024</option>
+                <option value="2025" selected>2025</option>
+                <option value="2026">2026</option>
+            </select>
+
+            <label for="mes-barra">Seleccione el mes:</label>
+            <select id="mes-barra">
+                <option value="1">Enero</option>
+                <option value="2">Febrero</option>
+                <option value="3">Marzo</option>
+                <option value="4">Abril</option>
+                <option value="5">Mayo</option>
+                <option value="6" selected>Junio</option>
+                <option value="7">Julio</option>
+                <option value="8">Agosto</option>
+                <option value="9">Septiembre</option>
+                <option value="10">Octubre</option>
+                <option value="11">Noviembre</option>
+                <option value="12">Diciembre</option>
+            </select>
+        </div>
+        
+        <div class="grafica-container" style="width: 95%;margin-left: 2%; margin-right: 2%;">
+            <canvas id="chart_equipo_barra"></canvas>
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'js/base.js' %}"></script>
+<script src="{% static 'js/chartjs_barra.js' %}"></script>
+<script src="{% static 'js/chartjs_lineal3.js' %}"></script>
+
+
+
+{% endblock %}

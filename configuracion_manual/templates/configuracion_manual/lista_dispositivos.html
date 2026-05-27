@@ -1,0 +1,68 @@
+{% extends 'dashboard_dinamic/base.html' %}
+{% load static %}
+
+{% block title %}Gestión de Dispositivos{% endblock %}
+
+{% block content %}
+<link href="{% static 'css/configuracion_manual.css' %}" rel="stylesheet">
+
+<div class="nuevo_dispositivo">
+    <h2>Dispositivos Registrados</h2>
+    
+    <a href="{% url 'add_dispositivo' %}" class="btn btn-success" style="margin-left: 0px;">
+        Nuevo Dispositivo
+    </a>
+    <!-- ✅ TABLA CORRECTA con estructura que espera el JavaScript -->
+    <table id="tabla-dispositivos" class="table table-striped">
+        <thead>
+            <tr>
+                <th>Nombre del Dispositivo</th>
+                <th>IP del Dispositivo</th>
+                 <th>Protocolo</th> 
+                <th>Habilitado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for dispositivo in dispositivos %}
+            <tr data-id="{{ dispositivo.id }}" class="fila-dispositivo">
+                <td>
+                    <a href="{% url 'parametros_dispositivo' dispositivo_id=dispositivo.id %}" 
+                       class="enlace-configuracion">
+                        {{ dispositivo.nombre }}
+                    </a>
+                </td>
+                <td>{{ dispositivo.ip_dispositivo }}</td>
+                <td>
+                    
+                <!-- ✅ MOSTRAR PROTOCOLO -->
+                <span class="badge bg-{{ dispositivo.usar_rs485|yesno:'info,primary' }}">
+                    {{ dispositivo.usar_rs485|yesno:"RS485,TCP" }}
+                </span>
+            </td>
+            <td>
+                    <span class="badge bg-{{ dispositivo.activo|yesno:'success,secondary' }}">
+                        {{ dispositivo.activo|yesno:"Activo,Inactivo" }}
+                    </span>
+                </td>
+                <td>
+                    <!-- ✅ BOTONES CON CLASES CORRECTAS -->
+                    <a href="{% url 'editar_dispositivo' dispositivo_id=dispositivo.id %}" 
+                       class="btn btn-primary btn-sm">Editar</a>
+                    <button class="btn btn-danger btn-sm eliminar-disp" 
+                            data-id="{{ dispositivo.id }}"
+                            data-nombre="{{ dispositivo.nombre }}">
+                        Eliminar
+                    </button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    
+</div>
+
+<!-- ✅ CARGAR EL JavaScript CORRECTO -->
+<script src="{% static 'js/gestion_dispositivo.js' %}"></script>
+{% endblock %}

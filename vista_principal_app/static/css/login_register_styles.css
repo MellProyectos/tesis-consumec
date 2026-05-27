@@ -1,0 +1,183 @@
+
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: auto;       /* ← elimina la altura forzada */
+  padding: 20px 20px 10px 20px;  /* ajuste suave: menos espacio inferior */
+  margin: 10px 0;  
+}
+.wrapper_acceder {
+  position: relative;
+  z-index: 100;
+  width: 250px;
+  height: auto;
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, .5);
+  border-radius: 20px;
+  backdrop-filter: blur(50px);
+  box-shadow: 0 0 30px rgba(0, 0, 0, .5);
+  display: block;
+  overflow: hidden;
+ 
+}
+.olvidar_password{
+  margin-top: 30px;
+  margin-bottom: 5px;
+  text-align: center;
+}
+.olvidar_password a{
+  color: #101010;
+  }
+.wrapper_acceder .icon-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    background: #162938;
+    font-size: 2em;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom-left-radius: 20px;
+    cursor: pointer;
+    z-index: 1;
+}
+.wrapper_acceder h2{
+    font-size: 1.3em;
+    color: #162938;
+    text-align: center;
+}
+
+.input-box{
+    position: relative;
+    width: 80%;
+    height: 36px;
+    border-bottom: 2px solid #101010;
+    margin-left: 10%;
+    margin-right: 10%;
+    margin-top: 5%;
+    align-content: center;
+    text-align: center;
+    background-color: transparent;
+} 
+
+.input-box label{
+    position: absolute;
+    top: 20px;
+    left: 5px;
+    transform: translateY(-40);
+    font-size: 1em;
+    color: #101010;
+    font-weight: 500;
+    pointer-events: none;
+    transition: .5s;
+    text-align: center;
+    background-color: transparent;
+}
+.input-box input:focus~label,.input-box input:valid~label{
+    top: -5px;
+    background-color: transparent;
+}
+.input-box input{
+    width: 80%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding-top: 13px;
+    font-size: 1em;
+    color: #162938;
+    font-weight: 600 ;
+    padding: 0 35px 0  5px;
+    border-color: #b12b13;
+    autocomplete: off;
+    background-color: transparent;
+}
+.input-box .icon {
+    position: absolute;
+    right: 8px;
+    font-size: 1.2em;
+    color: #b12b13;
+    line-height: 60px;
+}
+.btn {
+    width: 80%;
+    height: 40px;
+    background: #162938;
+    border: none;
+    outline: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    color: #fff;
+    font-weight: 500;
+    margin-top: 3px;
+    margin-left: 30px;
+    margin-bottom: 15px;
+}
+.btn:hover {
+    width: 80%;
+    height: 40px;
+    background: #381616;
+    border: none;
+    outline: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    color: #fff;
+    font-weight: 500;
+    margin-top: 3px;
+    margin-left: 30px;
+    margin-bottom: 15px;
+}
+._permiso_is_admin{
+  text-align: center;
+  margin-top: 30px;
+  margin-bottom: 5px;
+  margin-right: 20px;
+  font-size: 1em;
+  color: #101010;
+
+}
+footer {
+    
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    position: relative;
+    bottom: 0;
+    top: 100%;
+    width: 100%;
+   
+  }
+  
+  .footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 15px;
+  }
+  
+  .footer-links li {
+    display: inline;
+  }
+  
+  .footer-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  
+  .footer-links a:hover {
+    text-decoration: underline;
+  }
+  

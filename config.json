@@ -1,0 +1,53 @@
+{
+  "equipos": [
+    {
+      "id": "3",
+      "name": "Medidor Principal Ethernet",
+      "access_code": "MET-001",
+      "type": "meter",
+      "ip": "192.168.36.147",
+      "port": 502,
+      "unit": 1,
+      "params": [
+        {"name": "L1VOLTAGE", "bit_size": 32},
+        {"name": "L2VOLTAGE", "bit_size": 32},
+        {"name": "L3VOLTAGE", "bit_size": 32},
+        {"name": "L1CURRENT", "bit_size": 32},
+        {"name": "L2CURRENT", "bit_size": 32},
+        {"name": "L3CURRENT", "bit_size": 32},
+        {"name": "TOTALACTIVEPOWER", "bit_size": 32},
+        {"name": "L1ACTIVEPOWER", "bit_size": 32},
+        {"name": "L2ACTIVEPOWER", "bit_size": 32},
+        {"name": "L3ACTIVEPOWER", "bit_size": 32},
+        {"name": "TOTALPOWERFACTOR", "bit_size": 32},
+        {"name": "L1POWERFACTOR", "bit_size": 32},
+        {"name": "L2POWERFACTOR", "bit_size": 32},
+        {"name": "L3POWERFACTOR", "bit_size": 32},
+        {"name": "APPARENTPOWER", "bit_size": 32},
+        {"name": "IMPORTACTIVEDEMAND", "bit_size": 32},
+        {"name": "EXPORTACTIVEDEMAND", "bit_size": 32},
+        {"name": "IMPORTACTIVEENERGY", "bit_size": 32},
+        {"name": "EXPORTACTIVEENERGY", "bit_size": 32}
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Inversor SMA",
+      "access_code": "INV-001",
+      "type": "inverter",
+      "ip": "192.168.36.248",
+      "port": 502,
+      "unit": 3,
+      "access_value": 20800,
+      "params": [
+        {"name": "TOTALYIELD", "bit_size": 64},
+        {"name": "POWER", "bit_size": 32},
+        {"name": "REACTIVE_POWER", "bit_size": 32},
+        {"name": "AC_VOLTAGE_L1", "bit_size": 32},
+        {"name": "AC_CURRENT_L1", "bit_size": 32},
+        {"name": "DC_POWER_INPUT", "bit_size": 32},
+        {"name": "DAILY_YIELD", "bit_size": 64}
+      ]
+    }
+  ]
+}

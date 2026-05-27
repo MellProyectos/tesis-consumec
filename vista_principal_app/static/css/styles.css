@@ -1,0 +1,264 @@
+/* Modifica el body para que use flex y permita crecimiento */
+body {
+  background: #f8f9fa;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-image: url("{% static 'img/consumec.webp'}");
+  background-size: cover; 
+  background-repeat: no-repeat;
+  min-height: 100vh; /* Cambia de height: 100vh a min-height: 100vh */
+  background-attachment: fixed;
+  display: flex; /* Añade flex */
+  flex-direction: column; /* Dirección columna */
+}
+
+/* Asegura que el contenido principal ocupe el espacio disponible */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+  flex-grow: 1; /* Añade esto para que crezca y empuje el footer hacia abajo */
+}
+
+
+.main-content {
+  flex-grow: 1; /* Esto permite que el contenido crezca */
+}
+
+/* Footer siempre al pie */
+footer {
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  width: 100%;
+  /* Elimina position: relative si existe */
+  /* Elimina bottom: 0 si existe */
+  margin-top: auto; /* Esto es clave para sticky footer */
+}
+
+.wrapper {
+  position: relative;
+  width: 90%;                    /* más flexible en móviles */
+  max-width: 850px;              /* límite de ancho para buena lectura */
+  height: auto;
+  margin: 5% auto 0 auto;        /* centrado horizontal automático, elimina márgenes fijos */
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, .5);
+  border-radius: 20px;
+  backdrop-filter: blur(50px);
+  box-shadow: 0 0 30px rgba(0, 0, 0, .5);
+  display: block;
+  padding: 1.8rem 2rem;          /* ← NUEVO: espacio interior para que el contenido no toque los bordes */
+  overflow: hidden;
+  list-style-type: none;
+}
+
+/* ===== Ajustes de tamaño y legibilidad dentro de .wrapper ===== */
+.wrapper p,
+.wrapper li,
+.wrapper ul:not(.footer-links) {
+  font-size: 1.05rem;           /* tamaño base más cómodo */
+  line-height: 1.5;             /* mejora el espacio entre líneas */
+  color: #f8f9fa;               /* mantiene el color claro existente */
+}
+
+.wrapper h2,
+.wrapper h3,
+.wrapper h4,
+.wrapper h5 {
+  font-size: 1.8rem;            /* títulos ligeramente más grandes */
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  text-align: center;             /* alineación a la izquierda para mejor lectura (opcional, si prefieres centrado cambia a 'center' */
+}
+
+.wrapper h3 {
+  font-size: 1.5rem;
+}
+
+.wrapper ul {
+  padding-left: 1.5rem;         /* sangría para listas */
+  margin: 0.75rem 0;
+}
+
+.wrapper li {
+  margin-bottom: 0.5rem;        /* separación entre ítems de lista */
+}
+
+/* Para mantener el diseño responsivo en móviles */
+@media (max-width: 768px) {
+  .wrapper {
+    width: 95%;
+    padding: 1rem 1.2rem;
+  }
+  .wrapper p,
+  .wrapper li {
+    font-size: 0.95rem;
+  }
+  .wrapper h2 {
+    font-size: 1.5rem;
+  }
+  .wrapper h3 {
+    font-size: 1.3rem;
+  }
+}
+
+h1 ,h2,h3,h4,h5{
+  font-size: 2em;
+  margin-bottom: 1em;
+  text-align: center;
+  color: #f8f9fa;
+}
+
+header {
+  background-color: rgba(0, 0, 0, 0.7); /* Fondo semitransparente oscuro */
+  position: relative;
+  z-index: 100;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.name_app h1 {
+  font-size: 1.5em;
+  color: white;
+  margin: 0; /* Elimina márgenes innecesarios */
+}
+
+.navigation {
+  display: flex; 
+  position: relative;
+  z-index: 100;
+}
+
+.navigation a {
+  font-size: 1em;
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  margin: 0 10px; /* Márgenes horizontales simples */
+  padding: 10px 15px; /* Añadido padding para mejor clic */
+  border-radius: 5px;
+  transition: background-color 0.3s; /* Transición suave para el hover */
+}
+
+.navigation a:hover,.navigation a.active {
+  background-color: rgba(255, 255, 255, 0.2);
+  font-weight: bold; 
+}
+.navigation a {
+  font-size: 1em;
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  margin: 0 10px;
+  padding: 10px 15px;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+
+
+
+.wrapper p{
+  font-family: sans-serif;
+  font-size: 1em;
+  color: #f8f9fa;
+  text-align: center;
+  
+}
+.wrapper h2,.wrapper h3,.wrapper li, .wrapper ul {
+  color: #f8f9fa;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 15px;
+}
+
+.footer-links li {
+  display: inline;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.error-messages {
+  margin: 15px 0;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.error {
+  color: #dc3545;
+  font-size: 0.9em;
+  margin: 0;
+}
+
+
+/* Media Queries para responsividad */
+@media (max-width: 768px) { /* Punto de ruptura para pantallas medianas */
+  .navigation {
+
+    align-items: center;
+  }
+  .navigation{
+    display: flex;
+    position: relative;
+
+  }
+  
+
+  .navigation a {
+    margin: 5px 0; /* Márgenes verticales pequeños */
+
+  }
+  .name_app h1{
+    font-size: 1em;
+    display: none;
+  }
+  h1{
+    font-size: 1.5em;
+  }
+  .header {
+    display: block;
+    text-align: center;
+    align-items: center;
+    justify-content: space-between; /* Distribuye el espacio entre los elementos */
+    align-items: center;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .header {
+      flex-direction: column; /* columna en pantallas pequeñas */
+      justify-content: center;
+      align-items: center; /* Centra los elementos verticalmente */
+
+  }
+  .name_app h1 {
+      font-size: 1.2em;
+      margin-bottom: 10px;
+  }
+}

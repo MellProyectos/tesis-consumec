@@ -1,0 +1,310 @@
+body {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    margin: 0;
+    background-attachment: fixed;
+}
+h3{
+    text-align: center;
+}
+/*
+.sidebar {
+    background-color: #d3351a;
+    width: 90px;
+    min-height: 100vh; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: block;
+    z-index: 10;
+    flex-direction: column;
+    transition: width 0.3s ease;
+    overflow-y: auto; 
+}
+
+.sidebar:hover {
+    width: 200px;
+}
+
+.sidebar .logo {
+    color: #000;
+    display: flex;
+    align-items: center;
+    padding: 25px 10px 15px;
+    
+}
+
+.logo img {
+    width: 80px;
+    border-radius: 20%;
+}
+
+.logo h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-left: 15px;
+    display: none;
+}
+
+.sidebar:hover .logo h2 {
+    display: block;
+}
+
+.sidebar .links {
+    list-style: none;
+    margin-top: 20px;
+    height: calc(100vh - 80px); 
+    color: #fff;
+    left: 0;
+    text-align: center;
+    right: 10px;
+    overflow-y: auto; 
+}
+
+.sidebar .links::-webkit-scrollbar {
+    display: none;
+}
+
+.links li {
+    display: flex;
+    border-radius: 4px;
+    align-items: center;
+    flex-grow: 1;
+    justify-content: flex-end;
+
+}
+
+.links li:hover {
+    cursor: pointer;
+    background: #d3351a;
+}
+
+.links h4 {
+    color: #222;
+    font-weight: 500;
+    display: none;
+    margin-top: 0;
+    
+}
+
+.sidebar:hover .links h4 {
+    display: block;
+}
+
+.links hr {
+    margin: 0px 8px;
+    border: 1px solid #4c4c4c;
+}
+
+.sidebar:hover .links hr {
+    border-color: transparent;
+}
+
+.links li span {
+    padding: 12px 12px;
+    margin: 2px;
+}
+
+.links li a {
+    padding: 12px;
+    color: #fff;
+    display: none;
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.sidebar:hover .links li a {
+    display: block;
+}
+
+.links .logout-link {
+    margin-top: 20px;
+}
+*/
+.contenedor {
+    display: flex;
+    width: auto;
+    height: auto;
+    flex-grow: 1;
+    margin-left: 0;
+    
+}
+
+.contenedor_dashboard {
+    display: block;
+    right: 0;
+    top: 0;
+    padding: 0;
+    width: 100%;
+    
+}
+
+
+
+
+.seleccion_equipo {
+    align-items: center;
+}
+
+.seleccion_equipo select {
+    width: 150px;
+    height: 30px;
+    background-color: aliceblue;
+    color: #d3351a;
+    font-size: 16px;
+    border: none;
+    align-content: center;
+    border-radius: 20px;
+    
+}
+
+.buscar {
+    width: 300px;  
+    display: flex;
+    align-items: center;
+}
+
+.buscar input {
+    width: 200px;
+    height: 5px;
+    margin-right: 0;
+    border: 2.5px solid #676767;
+    border-radius: 20px 0 0 20px;
+    padding: 10px;
+    background-color: aliceblue;
+}
+
+.buscar button {
+    height: 30px;
+    width: 30px;
+    background-color: #d3351a;
+    padding: auto;
+    
+}
+
+
+footer{
+    display: block;
+}
+.contenedor_dashboard label{
+    font-family: sans-serif;
+    font-size: 1em;
+    margin: 10px;
+    color: #000;
+    
+}
+
+/*##################################################################*/
+.menu_desplegable{
+    width: 100px;
+    height: auto;
+    right: 20px; 
+    left: auto;
+    top: 30px;
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+
+}
+.menu_desplegable button{
+    width: auto;
+    height: auto;
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+   background-color: transparent;
+   color: #fff;
+    border: none;
+    border-radius: 10px;
+}
+.menu_desplegable ul {
+    display: block;
+    margin: 0;
+}
+.menu_desplegable li {
+    display: flex;
+    align-items: center; 
+    padding: 2px 4px; 
+    
+}
+
+/* Estilos para el menú desplegable */
+.links_menu {
+    text-align: center;
+    align-items: center;
+    position: fixed;
+    backdrop-filter: blur(50px);
+    box-shadow: 0 0 30px rgba(189, 188, 188, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    z-index: 50;
+    margin-right: 0;
+    border-radius: 20px;
+    justify-content: space-between;
+    overflow: hidden;
+    display: none; /* Oculto inicialmente */
+    right: -300px; /* Posición inicial fuera de la pantalla */
+    top: 30px;
+    width: 130px;
+    height: auto; /* Ancho del menú */
+    transition: right 0.3s ease; /* Transición suave */
+}
+
+
+.links_menu button{
+    top: 0;
+    left: 0;
+    position: absolute;
+}
+.links_menu hr {
+    margin: 8px 0; 
+    border: 1px solid #4c4c4c;
+}
+.links_menu h4 {
+    margin: 8px 0; /* Reduce el margen del <h4> */
+    color: #222;
+    font-weight: 500;
+
+}
+.links_menu a{
+    color: #000;
+}
+.bar_sidebar{
+    display: none;
+}
+
+footer{
+    margin-top: 100px;
+}
+
+/* Animación para mostrar el menú */
+@keyframes slideIn {
+    from {
+        right: -300px; /* Inicia fuera de la pantalla */
+    }
+    to {
+        right: 20px; /* Termina en su posición final */
+    }
+}
+
+/* Animación para ocultar el menú */
+@keyframes slideOut {
+    from {
+        right: 20px; /* Inicia en su posición final */
+    }
+    to {
+        right: -300px; /* Termina fuera de la pantalla */
+    }
+}
+
+/* Clase para mostrar el menú con animación */
+.links_menu.show {
+    display: flex; /* Muestra el menú */
+    animation: slideIn 0.3s forwards; /* Aplica la animación de entrada */
+}
+
+/* Clase para ocultar el menú con animación */
+.links_menu.hide {
+    animation: slideOut 0.3s forwards; /* Aplica la animación de salida */
+}

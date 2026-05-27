@@ -1,0 +1,112 @@
+table{
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 20px;
+    font-family: sans-serif; 
+    table-layout: auto;
+    overflow: hidden; /* Asegura que el borde redondeado se aplique correctamente */
+    border: 1px solid #000; /* Agrega un borde a la tabla */
+    background-color: aliceblue;
+    
+}
+th, td {
+    border: 1px solid black;
+    padding-top: 1px;
+    padding-bottom: 1px;
+    padding-left: 10px;
+    padding-right: 10px;
+    text-align: left;
+    text-align: center;
+  }
+
+  
+  th.cabecera-principal {
+    text-align: center;
+  }
+  td.hora {
+    padding: 0;
+    margin: 0;
+    white-space: nowrap;
+  }
+.tabla{
+    text-align: center;
+    
+   /* border: black solid 1px;*/
+   border: none;
+    background: transparent;
+    /*border: 2px solid rgba(255, 255, 255, .5);*/
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    background-color: rgba(242, 241, 241, 0.9);
+    box-shadow: 0 0 30px rgba(0, 0,0,.5);
+    margin-right: 10px;
+    margin-bottom: 20px;
+    z-index: 5;
+}
+
+.tabla-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+/* Pantallas grandes (mayor a 1200px) */
+@media (min-width: 1200px) {
+  table {
+    font-size: 1.05em;
+    min-width: 600px;
+  }
+  th, td {
+    padding: 8px 12px;
+  }
+}
+
+/* Pantallas medianas (entre 900px y 1200px) */
+@media (max-width: 1200px) and (min-width: 900px) {
+  table {
+    font-size: 1em;
+    min-width: 500px;
+  }
+  th, td {
+    padding: 6px 8px;
+  }
+}
+
+/* Pantallas medianas (entre 600px y 900px) */
+@media (max-width: 900px) and (min-width: 600px) {
+  table {
+    font-size: 0.95em;
+    min-width: 400px;
+  }
+  th, td {
+    padding: 4px 6px;
+  }
+}
+
+/* Pantallas pequeñas (menor a 600px) */
+@media (max-width: 600px) {
+  .tabla-responsive {
+    padding: 0;
+  }
+  table {
+    min-width: 320px;
+    font-size: 0.9em;
+    border-radius: 10px;
+  }
+  th, td {
+    font-size: 0.85em;
+    padding: 2px 2px;
+    white-space: nowrap;
+  }
+  .tabla {
+    margin-right: 0;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,.2);
+  }
+}
+
+/* Scroll horizontal siempre disponible en pantallas pequeñas */
+.tabla-responsive {
+  width: 98%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}

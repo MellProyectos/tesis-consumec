@@ -1,0 +1,76 @@
+{% extends 'dashboard_dinamic/base.html' %}
+{% load static %}
+
+{% block title %}Lista de Parámetros Maestros{% endblock %}
+
+{% block content %}
+<link href="{% static 'css/configuracion_manual.css' %}" rel="stylesheet">
+
+<div class="container">
+    <div class="lista_parametros_maestros_settings">
+        <h2>Lista de Parámetros Maestros</h2>
+
+        </div>
+        <a href="{% url 'crear_parametro_maestro' %}" class="btn btn-success">
+            <i class="bi bi-plus-lg"></i> Nuevo Parámetro
+        </a>
+    
+
+   <div class="lista_parametros_maestros">
+        {% if parametros_maestros %}
+        <table class="table table-striped table-hover" id="tabla-parametros-maestros">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Unidad de Medida</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for parametro in parametros_maestros %}
+                <tr data-id="{{ parametro.id }}">
+                    <td>{{ parametro.id }}</td>
+                    <td>{{ parametro.nombre }}</td>
+                    <td>
+                        {% if parametro.unidad_default %}
+                            {{ parametro.unidad_default.nombre }} ({{ parametro.unidad_default.simbolo }})
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+                    <td class="acciones">
+                        <a href="{% url 'editar_parametro_maestro' parametro.id %}" class="btn btn-warning btn-sm">
+                            <i class="bi bi-pencil-fill"></i> Editar
+                        </a>
+                        
+                        <button type="button" 
+                            class="btn btn-danger btn-sm eliminar-parametro-maestro" 
+                            data-id="{{ parametro.id }}"
+                            data-nombre="{{ parametro.nombre }}"
+                            title="Eliminar parámetro">
+                        <i class="bi bi-trash-fill"></i> Eliminar
+                    </button>
+                        <!-- <button type="button" 
+                                class="btn btn-danger btn-sm eliminar-parametro-maestro" 
+                                data-id="{{ parametro.id }}"
+                                data-nombre="{{ parametro.nombre }}"
+                                title="Eliminar parámetro">
+                            <i class="bi bi-trash-fill"></i> Eliminar
+                        </button> -->
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="alert alert-info" role="alert">
+            No hay parámetros maestros registrados.
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- ✅ CARGAR EL JavaScript CORRECTO -->
+<script src="{% static 'js/gestion_parametro.js' %}"></script>
+{% endblock %}

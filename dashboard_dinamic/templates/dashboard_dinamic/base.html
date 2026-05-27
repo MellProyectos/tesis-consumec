@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Eléctrico del Machetazo</title>
+    <link rel="icon" type="image/png" href="{% static 'img/icono_C.png' %}">
+    <link href="{% static 'css/styles_funcional.css' %}" rel="stylesheet">
+    <!--
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    --> 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.24/jspdf.plugin.autotable.min.js"></script>
+    <script>
+        window.jsPDF = window.jspdf.jsPDF;
+    </script>
+</head>
+<style>
+    body {
+        background-image: url("{% static 'img/fondo.webp' %}");
+        background-size: cover;
+        background-repeat: no-repeat;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        margin: 0;
+    }
+    footer {
+      background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    position: relative;
+    bottom: 0;
+    top: 0;
+    width: 100%;
+   
+  }
+  
+  .footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+</style>
+
+<body>
+    <!-- CONTENEDOR PRINCIPAL: Todo el contenido menos el footer -->
+    
+        <div class="contenedor">
+            <div class="contenedor_dashboard">
+                <div class="selector">
+                    <div class="nav_bar" style="margin-left: 90%; margin-top: 10px;">
+                        <div class="menu_desplegable">
+                            <button class="chevron_lefts" id="chevron_left">
+                                <img src="{% static 'icons/chevron_left_ffffff.svg' %}" alt="Icono de flecha izquierda" class="menu-icon">
+                            </button>
+                            <ul class="links_menu">
+                                <button id="chevron_right">
+                                    <img src="{% static 'icons/chevron_right.svg' %}" alt="Icono de flecha izquierda" class="menu-icon">
+                                </button>
+                                <li>
+                                    <img src="{% static 'icons/monitoring.svg' %}" alt="Icono de flecha izquierda" class="menu-icon">
+                                    <a href="{% url 'dashboard_dinamic' %}" id="dashboard">Tablero de control</a>
+                                </li>
+                                <li>
+                                    <img src="{% static 'icons/show_chart.svg' %}" alt="Icono de flecha izquierda" class="menu-icon">
+                                    <a href="{% url 'chartjs_dinamic' %}" id="show_chart">Consumo</a>
+                                </li>
+                                <li>
+                                    <img src="{% static 'icons/table_chart.svg' %}" alt="Icono de flecha izquierda" class="menu-icon">
+                                    <a href="{% url 'report_dinamic' %}" id="informes">Informes</a>
+                                </li>
+                                <hr>
+                                <h4>Advanced</h4>
+                                <li>
+                                    <img src="{% static 'icons/person_2.svg' %}" alt="Icono de flecha izquierda" class="menu-icon">
+                                    <a href="{% url 'admin_users_consumec' %}" id="person">Usuarios</a>
+                                </li>
+
+                                <li>
+                                            <a href="{% url 'lista_dispositivo' %}" id="dispositivos_settings">Dispositivos</a>
+                                        </li>
+                                        <li>
+                                            <a href="{% url 'lista_parametros_maestros' %}" id="parametros_settings">Parámetros</a>
+                                        </li>
+                                
+                                <li class="logout-link">
+                                    <img src="{% static 'icons/logout.svg' %}" alt="Icono de flecha izquierda" class="menu-icon">
+                                    <a href="{% url 'acceder' %}" id="lagout">Salir</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CONTENIDO PRINCIPAL -->
+                <div class="datos">
+                    {% block content %}{% endblock %}
+                </div>
+            </div>
+        </div>
+    
+    
+    <!-- FOOTER: Fuera del contenido principal -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 CONSUMEC. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    
+    <script src="{% static 'js/base.js' %}"></script>
+</body>
+</html>

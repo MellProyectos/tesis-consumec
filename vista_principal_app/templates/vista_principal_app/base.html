@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    {% load static %}
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <link rel="icon" type="image/png" href="{% static 'img/icono_C.png' %}">
+    <title>CONSUMEC</title>
+         
+   
+    <link href="{% static 'css/styles.css' %}" rel="stylesheet">
+
+    
+    <link href="{% static 'css/register.css' %}" rel="stylesheet">
+   
+   
+    <style>
+        body {
+            background-image: url("{% static 'img/nuevo_principal.webp' %}");
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+    </style>
+</head>
+<body id="page-top">
+    <header>
+        <div class="name_app">
+            <h1>CONSUMEC</h1>
+        </div>
+        <div class="navigation">
+            <a href="{% url 'home' %}">Inicio</a>
+            <a href="{% url 'acceder' %}">Acceder</a>
+            <a href="{% url 'servicios' %}">Servicios</a>
+            <a href="{% url 'contacto' %}">Contacto</a>
+
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 CONSUMEC. Todos los derechos reservados.</p>
+            <ul class="footer-links">
+                <li><a href="{% url 'home' %}">Inicio</a></li>
+                <li><a href="{% url 'acceder' %}">Acceder</a></li>
+                <li><a href="{% url 'servicios' %}">Servicios</a></li>
+                <li><a href="{% url 'contacto' %}">Contacto</a></li>
+            </ul>
+        </div>
+    </footer>
+    
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+# Archivos de Python
+__pycache__/
+*.py[cod]
+*.so
+
+# Archivos de entorno virtual
+venv/
+env/
+ENV/
+.venv/
+.env
+nuevo_consumec
+
+# Archivos de base de datos local
+db.sqlite3
+
+# Archivos de logs
+*.log
+
+# Archivos de configuración locales
+*.env
+*.ini
+
+# Archivos compilados de Django
+staticfiles/
+media/
+
+# Archivos de VSCode o PyCharm
+.vscode/
+.idea/
+
+# Otros temporales
+*.bak
+*.swp
+__pycache__/
+migrations/
+.log/
+django_debug.log/
+Redis-x64-3.0.504/
+.Zone.Identifier
+.log
+django_debug.log
+# Archivos grandes no deseados
+Redis-x64-3.0.504/
+node_modules/
+celerybeat-schedule
+*.log
+django_debug.log
+*.Zone.Identifier

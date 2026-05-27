@@ -1,0 +1,378 @@
+.datos_estadisticos { 
+    
+    color: aliceblue;
+    background-color: transparent;
+    
+    right: 0;
+    display: block;
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    align-items: center;
+    border-radius: 20px;
+    
+    
+}
+
+.leyenda-container {
+    margin: 20px 0;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+}
+
+.leyenda-title {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #495057;
+}
+
+.leyenda-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.leyenda-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: white;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.leyenda-item:hover {
+    background: #e9ecef;
+    border-color: #adb5bd;
+}
+
+.leyenda-item.active {
+    background: #e7f1ff;
+    border-color: #0d6efd;
+    font-weight: 600;
+}
+
+.leyenda-swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 2px solid white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.leyenda-text {
+    font-size: 14px;
+    color: #495057;
+}
+
+.leyenda-unidad {
+    font-size: 12px;
+    color: #6c757d;
+    margin-left: 4px;
+}
+    
+    /* Estilos para los controles de zoom */
+    .zoom-controls {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 100;
+        display: flex;
+        gap: 5px;
+    }
+    
+    .zoom-btn {
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid #ddd;
+        border-radius: 3px;
+        padding: 2px 8px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    
+    .slider-container {
+        margin-top: 10px;
+        display: none; /* Inicialmente oculto */
+    }
+    .inverter_grafic{
+        display: none;
+    }
+    .time-slider {
+        height: 8px;
+        background: #f1f1f1;
+        outline: none;
+        opacity: 0.7;
+        transition: opacity .2s;
+        width: 100%;
+    }
+    
+    .time-slider:hover {
+        opacity: 1;
+    }
+.superior_selecciones  {
+  display: block;
+  width: 100%; /* Ocupa todo el ancho disponible */
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.superior_selecciones > * {
+  flex: 2; /* Cada hijo ocupa igual espacio */
+  min-width: 0; /* Permite que el contenido se ajuste */
+}
+.selectores{
+    flex: 2; /* Cada hijo ocupa igual espacio */
+    min-width: 0;
+   
+}
+.labels{
+    display: flex;
+    height: 50px;
+    padding-bottom: 2px;
+    padding-top: 2px;
+    font-size: 1.5em;
+    text-align: center;
+     width: 100%;
+}
+.labels  > *{
+      flex: 5; /* Cada hijo ocupa igual espacio */
+  min-width: 0; /
+}
+.selectores{
+    display: flex;
+    width: 100%; /* Ocupa todo el ancho disponible */
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+canvas {
+    max-height: 100 px;
+    width: 100% !important;
+    background-color: #ddd;
+    border-radius: 20px;
+    /* margin-left: 2%;
+    margin-right: 2%;
+    margin-top: 15px;
+    margin-bottom: 15px; */
+}
+.chartjs-render-monitor {
+    display: flex;
+    flex-direction: column;
+    gap: 1px; /* Espacio de 2px entre los labels */
+    background-color: transparent;
+}
+.selecccion_tipo_grafica{
+    display: flex;
+    width: auto;
+    align-items: baseline;
+    text-align: right;
+    background-color: transparent;
+}
+.grafica_lineal_equipo_grafica, .grafica_barra_equipo_grafica{
+    width: 100%;
+    height: 100%;
+}
+
+select{
+    background-color: transparent;
+    color: brown;
+    font-size: 1em;
+    border: none;
+    margin-top: 2px;
+    margin-bottom: 30px;
+    margin-left: 10px;
+    margin-right: 70px;
+
+
+    
+}
+.linea_barra {
+   
+    height:auto;
+    width: auto;
+    display: block;
+    
+}
+
+.lineal, .barra {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    background-color: transparent;
+    
+}
+.informacion{
+    width: auto;
+    display: contents;
+    height: auto;
+}
+.informacion .equipo_infor{
+    display: flex;
+    width: auto;
+    height: auto;
+    
+}
+.grafica_lineal_equipo_grafica, .grafica_barra_equipo_grafica {
+    width: 100%; /* Ocupa todo el ancho del contenedor */
+    height: 400px; /* Altura fija o puedes ajustarla dinámicamente */
+}
+.selecccion_valor_curva {
+    background-color: transparent;
+}
+.selection_tools{
+        display: flex;
+        margin-left: 50px;
+        margin-right: 50px;
+        
+    }
+.selection_tools  > *{
+      flex: 5; /* Cada hijo ocupa igual espacio */
+  min-width: 0; /
+}
+.selector-ano-mes{
+    margin-top: 20px;
+    margin-bottom: 0px;
+    padding: 0px;
+    margin-left: 5%;
+    margin-right: 5%;
+}
+/*######################   dashboard  #####################################################*/
+.dashboard-container {
+    padding: 0px;
+    background: rgba(193, 192, 192, 0.5);
+    border: 2px solid rgba(255, 255, 255, .5);
+    border-radius: 20px;
+    backdrop-filter: blur(30px);
+    box-shadow: 0 0 30px rgba(0, 0,0,.5);
+    margin-top: 50px;
+
+}
+
+.selector-fecha {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 5%;
+    margin-right: 5%;
+}
+
+.btn-actualizar {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.grafica-container {
+    position: relative;
+    height: auto;
+    width: 99%;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background-color: #fff;
+    min-height: 200px;
+    max-height: 350px;
+    margin : 5px;
+       
+}
+/*#################    responsive   ########################################################*/
+@media (max-width: 768px) {
+    .superior_selecciones,.selectores{
+        display: block;
+    }
+    .selection_tools{
+        display: flex;
+    }
+    
+    .selector-ano-mes{
+        display: block;
+    }
+    
+}
+/* Responsividad para pantallas medianas */
+@media (max-width: 900px) {
+    .grafica-container {
+        max-height: 200px;
+        margin: 10px 0;
+        padding: 2px;
+    }
+    .grafica_lineal_equipo_grafica, .grafica_barra_equipo_grafica {
+        height: 500px;
+    }
+    canvas {
+        margin-top: 20px;
+        max-height: 400px;
+    }
+    .zoom-controls {
+        top: 4px;
+        right: 4px;
+        gap: 2px;
+    }
+    select {
+        font-size: 0.95em;
+        margin: 6px;
+    }
+    .selectores{
+        display: block;
+    }
+    .selector-ano-mes{
+        display: flex;
+    }
+}
+
+/* Responsividad para pantallas pequeñas */
+@media (max-width: 600px) {
+    .datos_estadisticos {
+       
+        border-radius: 10px;
+    }
+    .selector-ano-mes{
+        display: block;
+    }
+    .grafica-container {
+        min-height: 230px;
+        padding: 2px;
+        border-radius: 6px;
+        margin: 4px 0;
+    }
+    .grafica_lineal_equipo_grafica, .grafica_barra_equipo_grafica {
+        height: 300px;
+    }
+    canvas {
+        max-height: 300px;
+    }
+    .superior_selecciones, .selectores {
+        display: block;
+        padding-left: 2px;
+        padding-right: 2px;
+    }
+    select {
+        width: 95vw;
+        max-width: 300px;
+        font-size: 1em;
+        margin: 4px auto;
+        display: block;
+    }
+     .zoom-controls {
+        top: 2px;
+        right: 2px;
+        gap: 2px;
+    }
+    .selectores{
+        display: block;
+    }
+    .selector-ano-mes{
+        display: flex;
+    }
+}

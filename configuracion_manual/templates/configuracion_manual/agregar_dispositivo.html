@@ -1,0 +1,90 @@
+{% extends "dashboard_dinamic/base.html" %}
+{% load static %}
+
+{% block title %}Nuevo Dispositivo{% endblock %}
+
+{% block content %}
+<link href="{% static 'css/configuracion_manual.css' %}" rel="stylesheet">
+<link href="{% static 'css/formularios.css' %}" rel="stylesheet">
+
+<div class="add_dispositivo" id="modal-agregar-disp">
+    <div class="superior_close">
+        <h3 class="modal-title">Agregar Nuevo Dispositivo</h3>
+        <a href="{% url 'lista_dispositivo' %}" class="btn-close" aria-label="Close"></a>
+    </div>
+    
+    <form method="post" id="form-nuevo-disp" action="{% url 'add_dispositivo' %}">
+        {% csrf_token %}
+        
+        {% if error %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+        {% endif %}
+        
+        <div class="labels_input">
+            <div class="add_dispositivo">
+                <label for="nombre-disp-new" class="form-label">Nombre *</label>
+                <input type="text" class="form-control" id="nombre-disp-new" name="nombre" 
+                       value="{{ form.nombre.value|default:'' }}" required 
+                       placeholder="Nombre del dispositivo">
+                {% if form.nombre.errors %}
+                <div class="text-danger small">{{ form.nombre.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="add_dispositivo">
+                <label for="ip-disp-new" class="form-label">IP del Dispositivo *</label>
+                <input type="text" class="form-control" id="ip-disp-new" name="ip_dispositivo" 
+                       value="{{ form.ip_dispositivo.value|default:'' }}" required 
+                       placeholder="Ej: 192.168.1.100">
+                {% if form.ip_dispositivo.errors %}
+                <div class="text-danger small">{{ form.ip_dispositivo.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="add_dispositivo">
+                <label for="unit-id-new" class="form-label">Unit ID (opcional)</label>
+                <input type="number" class="form-control" id="unit-id-new" name="unit_id" 
+                       value="{{ form.unit_id.value|default:'' }}" min="1" max="255"
+                       placeholder="1-255">
+            </div>
+            
+            <div class="add_dispositivo">
+                <label for="codigo-acceso-new" class="form-label">Código de Acceso (opcional)</label>
+                <input type="text" class="form-control" id="codigo-acceso-new" name="codigo_acceso" 
+                       value="{{ form.codigo_acceso.value|default:'' }}"
+                       placeholder="Código opcional">
+            </div>
+            
+            <div class="add_dispositivo">
+                <label for="localizacion-new" class="form-label">Localización (opcional)</label>
+                <input type="text" class="form-control" id="localizacion-new" name="localizacion" 
+                       value="{{ form.localizacion.value|default:'' }}"
+                       placeholder="Ubicación física">
+            </div>
+            <!-- En el formulario de agregar dispositivo -->
+<div class="full">
+    <div class="form-check">
+        <input type="checkbox" class="form-check-input" id="usar_rs485" name="usar_rs485">
+        <label class="form-check-label" for="usar_rs485">
+            Usar RS485 (RTU over TCP)
+        </label>
+    </div>
+    <small class="form-text text-muted">
+        Marcar si el dispositivo usa protocolo RTU sobre TCP (convertidores RS485 a Ethernet)
+    </small>
+</div>
+        </div>
+        
+        <div class="select_action">
+            <a href="{% url 'lista_dispositivo' %}" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-plus-lg"></i> Crear Dispositivo
+            </button>
+        </div>
+    </form>
+</div>
+
+<script src="{% static 'js/gestion_dispositivo.js' %}"></script>
+{% endblock %}

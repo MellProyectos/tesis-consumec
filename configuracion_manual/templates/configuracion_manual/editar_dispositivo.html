@@ -1,0 +1,82 @@
+{% extends "dashboard_dinamic/base.html" %}
+{% load static %}
+
+{% block title %}Editar Dispositivo{% endblock %}
+
+{% block content %}
+<link href="{% static 'css/configuracion_manual.css' %}" rel="stylesheet">
+<link href="{% static 'css/formularios.css' %}" rel="stylesheet">
+
+<div class="contenedor-editar-dispositivo">
+  <div class="wrapper-editar-dispositivo">
+    <div class="info-dispositivo">
+      <h3>Información del Dispositivo</h3>
+      <ul>
+        <li><i class="bi bi-info-circle"></i> Complete todos los campos obligatorios</li>
+        <li><i class="bi bi-ethernet"></i> La IP debe ser válida</li>
+        <li><i class="bi bi-key"></i> Unit ID debe estar entre 1 y 255</li>
+      </ul>
+    </div>
+    <div class="formulario-editar-dispositivo">
+      <div class="superior_close">
+        <h3>Editar Dispositivo</h3>
+        <a href="{% url 'lista_dispositivo' %}" class="btn-close" aria-label="Close">&times;</a>
+      </div>
+      
+      <!-- Form tradicional con method="post" -->
+      <form method="post" id="form-editar-disp" class="formulario">
+        {% csrf_token %}
+        <div class="labels_input">
+          <div class="full">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" class="form-control" id="nombre" name="nombre" 
+                   value="{{ dispositivo.nombre }}" required>
+          </div>
+          <div class="full">
+            <label for="ip_dispositivo" class="form-label">IP del Dispositivo</label>
+            <input type="text" class="form-control" id="ip_dispositivo" name="ip_dispositivo" 
+                   value="{{ dispositivo.ip_dispositivo }}" required>
+          </div>
+          <div>
+            <label for="unit_id" class="form-label">Unit ID (opcional)</label>
+            <input type="number" class="form-control" id="unit_id" name="unit_id" 
+                   value="{{ dispositivo.unit_id|default:'' }}">
+          </div>
+          <div>
+            <label for="codigo_acceso" class="form-label">Código de Acceso (opcional)</label>
+            <input type="text" class="form-control" id="codigo_acceso" name="codigo_acceso" 
+                   value="{{ dispositivo.codigo_acceso|default:'' }}">
+          </div>
+          <div class="full">
+            <label for="localizacion" class="form-label">Localización (opcional)</label>
+            <input type="text" class="form-control" id="localizacion" name="localizacion" 
+                   value="{{ dispositivo.localizacion|default:'' }}">
+          </div>
+              <div class="full">
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="usar_rs485" name="usar_rs485" 
+                   {% if dispositivo.usar_rs485 %}checked{% endif %}>
+            <label class="form-check-label" for="usar_rs485">
+                Usar RS485 (RTU over TCP)
+            </label>
+        </div>
+        <small class="form-text text-muted">
+            Marcar si el dispositivo usa protocolo RTU sobre TCP (convertidores RS485 a Ethernet)
+        </small>
+    </div>
+
+        </div>
+        <div class="select_action full">
+          <a href="{% url 'lista_dispositivo' %}" class="boton-cancelar">Cancelar</a>
+          <button type="submit" class="boton-enviar">
+            <i class="bi bi-save"></i> Guardar Cambios
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Incluir el archivo JavaScript -->
+<script src="{% static 'js/gestion_dispositivo.js' %}"></script>
+{% endblock %}

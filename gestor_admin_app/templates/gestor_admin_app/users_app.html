@@ -1,0 +1,39 @@
+{% extends "dashboard_dinamic/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link href="{% static 'css/users_app.css' %}" rel="stylesheet">
+<div class="container">
+    
+    <h2>Lista de Usuarios Registrados</h2>
+    <table border="1" id="user_table" class="user-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Usuario</th>
+                <th>Correo Electrónico</th>
+                <th>Grupo</th>
+                <th>Estado</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+           
+        </tbody>
+    </table>
+    <br>
+    <div class="paginacion">
+        <button onclick="cambiarPagina(-1)">
+             <img src="{% static 'dashboard_datos_app/icons/chevron_left.svg' %}" alt="Icono de flecha izquierda" class="menu-icon">
+        </button>
+        <button onclick="cambiarPagina(1)">
+             <img src="{% static 'dashboard_datos_app/icons/chevron_right.svg' %}" alt="Icono de flecha izquierda" class="menu-icon">
+        </button>
+    </div>
+    <br>
+    <a href="{% url 'register' %}" class="btn">Registrar Nuevo Usuario</a>
+</div>
+
+<script src="{% static 'js/users_app.js' %}"></script>
+{% endblock %}

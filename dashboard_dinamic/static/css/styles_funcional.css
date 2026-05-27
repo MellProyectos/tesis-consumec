@@ -1,0 +1,435 @@
+/* =========================================== */
+/* RESET Y CONFIGURACIÓN GLOBAL */
+/* =========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: url('/static/img/fondo.jpg') no-repeat center center fixed;
+    background-size: cover;
+    background-attachment: fixed;
+    font-family: sans-serif;
+    color: #333;
+}
+
+/* =========================================== */
+/* ESTRUCTURA PRINCIPAL */
+/* =========================================== */
+.contenedor {
+    display: flex;
+    flex-direction: column;
+    flex: 1; /* Ocupa todo el espacio disponible */
+    width: 100%;
+    min-height: 0; /* Importante para el crecimiento flexible */
+}
+
+.contenedor_dashboard {
+    display: flex;
+    flex-direction: column;
+    flex: 1; /* Ocupa todo el espacio del contenedor */
+    width: 100%;
+    background-color: transparent; /* Cambiado a transparente */
+}
+
+/* =========================================== */
+/* DATOS - ÁREA DONDE VA EL DASHBOARD */
+/* =========================================== */
+.datos {
+    flex: 1; 
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0; /* Permite que se encoja si es necesario */
+    overflow-y: auto; /* Scroll si el contenido es muy largo */
+    padding: 0; /* Sin padding, el dashboard-container lo tendrá */
+}
+
+/* =========================================== */
+/* FOOTER - SIEMPRE AL FONDO */
+/* =========================================== */
+footer {
+    color: white;
+    background-color: rgba(0, 0, 0, 0.8);
+    text-align: center;
+    padding: 15px 0;
+    width: 100%;
+    flex-shrink: 0; /* No se encoje */
+    position: relative;
+    z-index: 100;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* =========================================== */
+/* NAVEGACIÓN Y SELECTOR */
+/* =========================================== */
+.selector {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    background-color: transparent; 
+    flex-shrink: 0; 
+    height: 60px; 
+    margin-top: 20px;
+}
+
+
+
+
+
+.menu-icon {
+    color: #333;
+}
+
+.chevron_lefts{
+    margin-left: auto; 
+}
+.large-chevron {
+    width: 40px !important;
+    height: 40px !important;
+    transition: transform 0.2s ease;
+}
+
+
+
+
+/* Estilos para el contenedor del menú y el select de dispositivo en pantalla grande */
+.selector {
+    display: flex; /* Usa flexbox para alinear los elementos horizontalmente */
+    justify-content: space-between; /* Espacio entre el menú y el select */
+    align-items: center; /* Alinea verticalmente al centro */
+    width: 100%;
+    padding: 10px 20px; /* Ajusta el padding si es necesario */
+    box-sizing: border-box;
+    position: relative; /* Para posicionar elementos internos absolutamente si es necesario */
+}
+
+/* Estilos para el menú desplegable (botón y lista) */
+.menu_desplegable {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Alinea los ítems a la izquierda */
+    position: absolute; /* Posiciona absolutamente dentro de .selector */
+    top: 10px; /* Ajusta la distancia desde arriba */
+    left: 20px; /* Posiciona en el borde superior izquierdo */
+    z-index: 100; /* Asegura que esté por encima de otros elementos */
+}
+
+.menu_desplegable button {
+    background-color: transparent;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu_desplegable .menu-icon {
+    font-size: 30px; /* Ajusta el tamaño del icono del menú */
+}
+
+.links_menu {
+    display: none; /* Oculto por defecto, se muestra con JS */
+    flex-direction: column;
+    position: absolute;
+    top: 50px; /* Debajo del botón del menú */
+    left: 0;
+    width: 180px; /* Ancho del menú desplegable */
+    background-color: rgba(255, 255, 255, 0.9); /* Fondo semitransparente */
+    backdrop-filter: blur(10px); /* Efecto de desenfoque */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 10px 0;
+    list-style: none; /* Elimina los puntos de la lista */
+    margin: 0;
+    z-index: 150;
+    overflow: hidden; /* Oculta contenido que se desborde */
+    transition: all 0.3s ease-in-out; /* Transición para mostrar/ocultar */
+}
+
+.links_menu.show {
+    display: flex;
+}
+
+.links_menu li {
+    padding: 8px 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espacio entre el icono y el texto */
+}
+
+.links_menu li:hover {
+    background-color: #f0f0f0;
+}
+
+.links_menu a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+.links_menu hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 10px 0;
+}
+
+.links_menu h4 {
+    margin: 10px 15px 5px;
+    color: #666;
+    font-size: 0.9em;
+    text-transform: uppercase;
+}
+
+.links_menu button#chevron_right {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    color: #333;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+
+
+.dashboard-label {
+    display: flex;
+    align-items: center;
+    color: #fff;
+    font-size: 1.2em;
+    margin-left: 10px; /* Alineado a la izquierda */
+}
+
+.dashboard-label .material-icons {
+    margin-right: 8px;
+    font-size: 1.5em;
+}
+
+@media (max-width: 768px) {
+
+    body {
+        min-height: 100dvh;
+        background-attachment: scroll;
+    }
+
+    .contenedor {
+        min-height: 100dvh;
+    }
+
+}
+
+
+
+/* Media query para pantallas más estrechas (ej. móviles) */
+@media (max-width: 768px) {
+    .contenedor_dashboard {
+        flex-direction: column; /* Apila los elementos verticalmente */
+        align-items: center; /* Centra el contenido horizontalmente */
+    }
+
+    .selector {
+        flex-direction: column; /* Apila el menú y el select verticalmente */
+        padding: 10px;
+    }
+
+    .menu_desplegable {
+        position: relative; /* Cambia a relativo para que fluya en el documento */
+        width: 100%; /* Ocupa todo el ancho */
+        text-align: right; /* Alinea el botón a la derecha */
+        top: auto;
+        left: auto;
+        margin-bottom: 10px; /* Espacio debajo del botón del menú */
+    }
+
+    .links_menu {
+        position: absolute; /* Sigue siendo absoluto para la animación */
+        top: 40px; /* Ajusta según el tamaño del botón del menú */
+        right: 0; /* Posiciona a la derecha */
+        left: auto; /* Deshace 'left: 0' de la versión desktop */
+        width: 180px; /* Ancho fijo para el menú */
+        /* Animaciones para slideIn/slideOut */
+    }
+
+    .selector #seleccion_dispositivo {
+        width: 90%; /* Ancho más adaptable para móviles */
+        max-width: 300px; /* Limita el ancho máximo */
+        margin-top: 15px; /* Espacio entre el menú y el select */
+    }
+
+    /* Ajustes para el botón del menú en móvil */
+    .menu_desplegable button {
+        align-self: flex-end; /* Alinea el botón a la derecha */
+    }
+    
+}
+
+/* Animación para mostrar el menú */
+@keyframes slideIn {
+    from { right: -200px; opacity: 0; }
+    to { right: 0; opacity: 1; }
+}
+
+/* Animación para ocultar el menú */
+@keyframes slideOut {
+    from { right: 0; opacity: 1; }
+    to { right: -200px; opacity: 0; }
+}
+
+.links_menu.show {
+    animation: slideIn 0.3s forwards;
+    display: flex; /* Asegura que se muestre como flex */
+}
+
+.links_menu.hide {
+    animation: slideOut 0.3s forwards;
+    /* No ocultar display:none inmediatamente para que la animación se vea */
+    /* El JS debería manejar la ocultación después de la animación */
+}
+
+/* Estilos existentes que no requieren cambios significativos */
+.nav_bar {
+    /* Este elemento puede ser redundante si .selector maneja su contenido */
+    /* Considera si necesitas este div o si .selector puede contener directamente el menu_desplegable y el select */
+    display: block; /* Mantener block si aún lo necesitas */
+    width: auto;
+    height: auto; /* Ajustado */
+    margin: 0; /* Quitado margen fijo que podría causar problemas */
+    padding: 0;
+    /* Removidos align-items y justify-content si .selector es el flex container */
+}
+
+.seleccion_equipo div {
+    align-items: center;
+    display: flex;
+}
+
+.seleccion_equipo select {
+    width: 150px;
+    height: 30px;
+    background-color: aliceblue;
+    color: #d3351a;
+    font-size: 16px;
+    border: none;
+    align-content: center;
+    border-radius: 20px;
+}
+
+.buscar {
+    width: 300px;
+    display: flex;
+    align-items: center;
+}
+
+.buscar input {
+    width: 200px;
+    height: 5px;
+    margin-right: 0;
+    border: 2.5px solid #676767;
+    border-radius: 20px 0 0 20px;
+    padding: 10px;
+    background-color: aliceblue;
+}
+
+.buscar button {
+    height: 30px;
+    width: 30px;
+    background-color: #d3351a;
+    padding: auto;
+}
+
+.zoom-controls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 100;
+    display: flex;
+    gap: 5px;
+}
+
+.zoom-btn {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    padding: 2px 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.slider-container {
+    margin-top: 10px;
+    display: none;
+}
+
+.time-slider {
+    height: 8px;
+    background: #f1f1f1;
+    outline: none;
+    opacity: 0.7;
+    transition: opacity .2s;
+}
+
+.time-slider:hover {
+    opacity: 1;
+}
+
+.superior_selecciones {
+    display: flex;
+    width: 100%;
+}
+
+.superior_selecciones>* {
+    flex: 2;
+    min-width: 0;
+}
+
+.bar_sidebar {
+    display: none;
+}
+
+
+
+
+
+
+
+.menu-icon {
+  font-variation-settings:
+  'FILL' #0000,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 24,
+  
+
+  
+  
+}
+.menu-icon{
+    color: #333;
+}

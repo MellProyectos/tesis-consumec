@@ -1,0 +1,91 @@
+{% extends "dashboard_dinamic/base.html" %}
+{% load static %}
+
+{% block content %}
+<head>
+    <link href="{% static 'css/report.css' %}" rel="stylesheet">
+    <link href="{% static 'css/table.css' %}" rel="stylesheet">    
+    <script src="{% static 'js/plugins/jspdf.umd.min.js' %}"></script>
+    <script src="{% static 'js/plugins/jspdf.plugin.autotable.min.js' %}"></script>
+</head>
+
+<div class="contenedor-datos">
+    <h2>Reporte de Mediciones por Hora</h2>
+    <div class="filtros">
+        <label for="fecha">Seleccione fecha:</label>
+        <input type="date" id="fecha">
+        
+        <label for="selector-dispositivo">Dispositivo:</label>
+        <select id="selector-dispositivo">
+            
+            {% for dispositivo in dispositivos %}
+            <option value="{{ dispositivo.id }}" data-tipo="{{ dispositivo.tipo|default:'medidor' }}">
+                {{ dispositivo.nombre }}
+            </option>
+            {% endfor %}
+        </select>
+        
+        <button id="btn-cargar">Cargar Datos</button>
+    </div>
+
+    <div id="fecha-header" class="mostrar-fecha"></div>
+
+    <!-- Tabla dinámica para medidores -->
+    <div id="tabla-medidor-container">
+        <div class="tabla-responsive">
+            <table id="tabla-medidor">
+                <thead>
+                    <tr id="tabla-medidor-header-principal">
+                        <th>Hora</th>
+                        <!-- Los encabezados de parámetros se generarán dinámicamente -->
+                    </tr>
+                    <tr id="tabla-medidor-header-secundario">
+                        <th></th>
+                        <!-- Los sub-encabezados se generarán dinámicamente -->
+                    </tr>
+                </thead>
+                <tbody id="tabla-medidor-cuerpo"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Tabla dinámica para inversores -->
+    <div id="tabla-inversor-container" style="display:none;">
+        <div class="tabla-responsive">
+            <table id="tabla-inversor">
+                <thead>
+                    <tr id="tabla-inversor-header">
+                        <th>Hora</th>
+                        <!-- Los encabezados de parámetros se generarán dinámicamente -->
+                    </tr>
+                </thead>
+                <tbody id="tabla-inversor-cuerpo"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="controles">
+        <select id="exportar">
+            <option value="">Exportar...</option>
+            <option value="pdf-medidor">PDF</option>
+            
+        </select>
+        <div class="paginacion">
+            <button id="btn-anterior">
+                <img src="{% static 'icons/chevron_left.svg' %}" alt="Icono de flecha izquierda" class="menu-icon">
+            </button>
+            <span id="estado-paginacion">Página 1 de 1</span>
+            <button id="btn-siguiente">
+                <img src="{% static 'icons/chevron_right.svg' %}" alt="Icono de flecha izquierda" class="menu-icon">
+            </button>
+        </div>
+    </div>
+</div>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+<script src="{% static 'js/report_dinamico.js' %}"></script>
+
+{% endblock %}

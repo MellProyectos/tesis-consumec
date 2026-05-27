@@ -1,0 +1,35 @@
+{% extends "vista_principal_app/base.html" %}
+{% load static %}
+
+{% block content %}
+<link href="{% static 'css/login_register_styles.css' %}" rel="stylesheet">
+
+<div class="wrapper_acceder">
+    <h2>CONSUMEC</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="input-box">
+            <span class="icon"><ion-icon name="person"></ion-icon></span>
+            <input type="text" name="username" required autocomplete="off">
+            <label for="#">Usuario</label>
+        </div>
+
+        <div class="input-box">
+            <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
+            <input type="password" name="password" required autocomplete="off">
+            <label for="#">Contraseña</label>
+        </div>
+        <div id="errorMessages" class="error-messages"></div>
+    
+
+        <button type="submit" class="btn">Acceder</button>
+
+        {% if error %}
+        <p style="color: red;">{{ error }}</p>
+        {% endif %}
+    </form>
+
+</div>
+
+{% endblock %}

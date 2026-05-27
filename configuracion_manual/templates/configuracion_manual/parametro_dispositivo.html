@@ -1,0 +1,118 @@
+{% extends 'dashboard_dinamic/base.html' %}
+{% load static %}
+
+{% block title %}Parámetros del Dispositivo{% endblock %}
+
+{% block content %}
+<link href="{% static 'css/configuracion_manual.css' %}" rel="stylesheet">
+<link href="{% static 'css/formularios.css' %}" rel="stylesheet">
+
+<div class="container_config">
+    <a href="{% url 'lista_dispositivo' %}" class="btn btn-secondary mb-3">
+        <i class="bi bi-arrow-left"></i> Volver a la Lista de Dispositivos
+    </a>
+   
+   <div class="dispositivo_seleccionado">
+     <h2>Dispositivo: {{ dispositivo.nombre }}</h2>
+     <p><strong>IP:</strong> {{ dispositivo.ip_dispositivo }}</p>
+   </div>
+   
+    <hr>
+    
+    <div class="d-flex justify-content-end mb-3">
+        <button type="button" id="btn-guardar-cambios" class="btn btn-primary">
+            <i class="bi bi-save"></i> Guardar Cambios
+        </button>
+    </div>
+    
+    <h3>Parámetros Configurados</h3>
+    
+    <div class="list_group_conf" id="lista-parametros-configurados">
+        {% for config_parametro in dispositivo.configuraciones_parametros.all %}
+        <div class="list_group_item list-group-item-action parametro-configurado"
+             data-config-id="{{ config_parametro.id }}">
+            <div class="parametro-contenido">
+                <h5>{{ config_parametro.parametro_maestro.nombre }}</h5>
+                <p class="mb-1">
+                    <strong>Código Modbus:</strong> {{ config_parametro.codigo_modbus }} | 
+                    <strong>Unidad:</strong> {{ config_parametro.unidad_medida.simbolo }} ({{ config_parametro.unidad_medida.nombre }})
+                </p>
+                <small class="text-muted">Parámetro maestro vinculado</small>
+            </div>
+            <div class="parametro-acciones">
+                <button class="btn btn-danger btn-sm eliminar-parametro-dispositivo" 
+                        data-config-id="{{ config_parametro.id }}"
+                        data-parametro-nombre="{{ config_parametro.parametro_maestro.nombre }}">
+                    <i class="bi bi-trash"></i> Desvincular
+                </button>
+            </div>
+        </div>
+        {% empty %}
+        <div class="alert alert-info" role="alert">
+            Este dispositivo aún no tiene parámetros configurados.
+        </div>
+        {% endfor %}
+    </div>
+
+    <h3>Vincular Nuevo Parámetro</h3>
+    
+    <div class="card p-4">
+        <form id="form-agregar-parametro" method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="parametro-maestro" class="form-label">Seleccionar Parámetro Maestro</label>
+                <div class="input-group">
+                    <select class="form-select" id="parametro-maestro" name="parametro_maestro" required>
+                        <option value="">-- Selecciona un Parámetro Maestro --</option>
+                        {% for parametro in parametros_maestros %}
+                        <option value="{{ parametro.id }}" 
+                                data-unidad="{{ parametro.unidad_default.simbolo|default:'N/A' }}"
+                                data-unidad-nombre="{{ parametro.unidad_default.nombre|default:'No definida' }}">
+                            {{ parametro.nombre }} 
+                            {% if parametro.unidad_default %}
+                            - {{ parametro.unidad_default.nombre }} ({{ parametro.unidad_default.simbolo }})
+                            {% else %}
+                            - Sin unidad definida
+                            {% endif %}
+                        </option>
+                        {% endfor %}
+                    </select>
+                    <a href="{% url 'crear_parametro_maestro' %}" class="btn btn-outline-secondary" target="_blank">
+                        <i class="bi bi-plus-lg"></i> Nuevo Maestro
+                    </a>
+                </div>
+                <div class="form-text">
+                    <span id="info-unidad">Selecciona un parámetro para ver su unidad de medida</span>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="codigo-modbus" class="form-label">Código Modbus para este dispositivo</label>
+                <input type="number" class="form-control" id="codigo-modbus" name="codigo_modbus" 
+                       min="0" max="65535" required placeholder="Ej: 40001">
+            </div>
+            
+            <button type="submit" class="btn btn-success btn-vincular">
+                <i class="bi bi-link"></i> Vincular Parámetro al Dispositivo
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="generar_modbus">
+    <div class="modbus-acciones">
+        <a href="{% url 'lista_archivos_modbus' %}" class="btn btn-info btn-sm me-2">
+            <i class="bi bi-files"></i> Ver Archivos Modbus
+        </a>
+        <form method="POST" action="{% url 'generar_modbus_dispositivo' dispositivo.id %}" class="d-inline">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success btn-sm" 
+                    onclick="return confirm('¿Generar archivo modbus para este dispositivo?')">
+                <i class="bi bi-file-code"></i> Generar Modbus.py
+            </button>
+        </form>
+    </div>
+</div>
+
+<script src="{% static 'js/gestion_parametro.js' %}"></script>
+{% endblock %}

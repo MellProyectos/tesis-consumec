@@ -1,0 +1,38 @@
+{% extends "vista_principal_app/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="wrapper_acceder">
+<form method="POST">
+    {% csrf_token %}
+    <div class="input-box">
+        <span class="icon"><ion-icon name="person"></ion-icon></span>
+        <input type="text" name="username" required autocomplete="off">
+        <label for="#">Usuario</label>
+    </div>
+
+    <div class="input-box">
+        <span class="icon"><ion-icon name="mail"></ion-icon></span>
+        <input type="text" name="email" required autocomplete="off"> <!-- CAMBIADO A "email" -->
+        <label for="#">E-mail</label>
+    </div>
+    
+    <div class="input-box">
+        <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
+        <input type="password" name="password" required autocomplete="off">
+        <label for="#">Contraseña</label>
+    </div>
+
+    <div class="_permiso_is_admin">
+        <label><input type="checkbox" name="permisos" value="is_admin"> El usuario será Administrador</label>
+    </div>
+
+    <button type="submit" class="btn">Registrar</button>
+
+    {% if error %}
+    <p style="color: red;">{{ error }}</p>
+    {% endif %}
+</form>
+</div>
+
+{% endblock %}

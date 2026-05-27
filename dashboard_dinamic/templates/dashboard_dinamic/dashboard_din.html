@@ -1,0 +1,45 @@
+{% extends "dashboard_dinamic/base.html" %}
+{% load static %}
+
+{% block content %}
+<link href="{% static 'css/charjs.css' %}" rel="stylesheet">
+<link href="{% static 'css/dashboard.css' %}" rel="stylesheet">
+<script src="{% static 'js/chart.min.js' %}"></script>
+
+<div class="dashboard-container">
+    <h3 class="dashboard-title">CONSUMEC - Monitoreo Energético en Tiempo Real</h3>
+    
+    <!-- Selector de dispositivo dinámico -->
+    <div class="selector-dispositivo">
+        <label for="selector-dispositivo-dashboard">Seleccione dispositivo:</label>
+        <select id="selector-dispositivo-dashboard">
+            <option value="">Todos los dispositivos</option>
+            {% for dispositivo in dispositivos %}
+            <option value="{{ dispositivo.id }}" {% if dispositivo_default and dispositivo.id == dispositivo_default.id %}selected{% endif %}>
+                {{ dispositivo.nombre }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+    
+    <div class="selector-fecha">
+        <label for="fecha-dashboard" class="fecha-label">Seleccione el día:</label>
+        <input type="date" id="fecha-dashboard" class="fecha-input">
+        <button id="btn-actualizar" class="btn-actualizar">
+            <i class="fas fa-sync-alt"></i> Actualizar
+        </button>
+        <span class="last-update">Última actualización: <span id="last-update-time">--:--:--</span></span>
+    </div>
+
+    <div class="grafica-container">
+        <canvas id="combinedChart"></canvas>
+    </div>
+</div>
+
+<!-- Incluir Chart.js y adaptador de tiempo -->
+<script src="{% static 'js/chart.min.js' %}"></script>
+<script src="{% static 'js/chartjs-adapter-date-fns.min.js' %}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+<script src="{% static 'js/dashboard.js' %}"></script>
+
+{% endblock %}
